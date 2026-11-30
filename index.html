@@ -1,25 +1,32 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendario dell'Avvento</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2340">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avvento">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Calendario dell’Avvento</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>🎄 Calendario dell'Avvento dei piccoli 🎁</h1>
-    <div class="calendar" id="calendar"></div>
-
-    <!-- Popup -->
-    <div class="popup" id="popup">
-        <div class="popup-content">
-            <span class="close" id="closeBtn">&times;</span>
-            <img id="popupImage" src="" alt="Immagine" style="display:none;">
-            <video id="popupVideo" controls style="display:none; max-width:100%; border-radius:10px;"></video>
-            <p id="popupText"></p>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+<header><h1 id="title"></h1><p id="subtitle"></p></header>
+<main class="grid" id="grid" aria-label="Calendario"></main>
+<p id="toast" role="status"></p>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true">
+  <button class="x" id="close" aria-label="Chiudi">×</button>
+  <article>
+    <div id="media"></div>
+    <h2 id="vtitle"></h2>
+    <p id="vtext"></p>
+    <small id="vday"></small>
+  </article>
+  <button class="nav prev" id="prev" aria-label="Giorno precedente">‹</button>
+  <button class="nav next" id="next" aria-label="Giorno successivo">›</button>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
